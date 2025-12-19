@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>河北风场</title>
+		<script src="../public/cdn/vue/2.6.12/vue.min.js" charset="utf-8"></script>
+		<script src="/mcity/ftcity.js"></script>
+		<script src="/cdn/mitt/mitt.umd.js"></script>
+	</head>
+	<style>
+		#follow-text {
+			position: absolute;
+			display: none;
+			top: 0;
+			left: 0;
+			z-index: 999;
+			color: white;
+			background: #000;
+			font-size: 14px;
+			padding: 0 2px;
+		}
+	</style>
+
+	<script>
+		window.emitter = window.mitt();
+
+		(function () {
+			// -------------------  配置区  -------------------
+			// 1. 设置你用于调试的基础URL，必须以'/'结尾
+			const DEBUG_BASE_URL = 'http://localhost:5173/windtec_dev/';
+
+			// 2. 如果不想启用，将下面的值设为 false
+			const ENABLED = true;
+			// ----------------------------------------------
+
+			if (!ENABLED || !DEBUG_BASE_URL) {
+				console.log('API请求重定向脚本未启用。');
+				return;
+			}
+
+			console.warn(
+				`[调试模式] API请求重定向已启动！所有相对路径的请求将被重定向到 -> ${DEBUG_BASE_URL}`,
+			);
+
+			// --- 1. 覆写 window.fetch ---
+			const originalFetch = window.fetch;
+			window.fetch = function (...args) {
+				let resource = args[0];
+				let url;
+				if (resource instanceof Request) {
+					url = resource.url;
+				} else {
+					url = String(resource);
+				}
+
+				// 只处理相对路径的请求
+				if (url.startsWith('./') && !url.startsWith('//')) {
+					console.log(url);
+					const newUrl = new URL(url, DEBUG_BASE_URL).href;
+					console.log(`[Fetch 拦截]: '${url}' -> '${newUrl}'`);
+
+					if (resource instanceof Request) {
+						// 如果是Request对象，需要创建一个新的Request对象
+						args[0] = new Request(newUrl, resource);
+					} else {
+						args[0] = newUrl;
+					}
+				}
+
+				return originalFetch.apply(this, args);
+			};
+
+			// --- 2. 覆写 XMLHttpRequest (用于 Axios 等库) ---
+			const originalXHROpen = XMLHttpRequest.prototype.open;
+			XMLHttpRequest.prototype.open = function (...args) {
+				let method = args[0];
+				let url = args[1];
+
+				// 只处理相对路径的请求
+				if (url.startsWith('/') && !url.startsWith('//')) {
+					const newUrl = new URL(url, DEBUG_BASE_URL).href;
+					console.log(`[XHR 拦截]: '${method} ${url}' -> '${newUrl}'`);
+					args[1] = newUrl;
+				}
+
+				return originalXHROpen.apply(this, args);
+			};
+		})();
+	</script>
+
+	<body>
+		<div id="follow-text"></div>
+		<div id="maptalkContainer"></div>
+		<script type="module" src="./_index.js"></script>
+	</body>
+</html>

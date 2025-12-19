@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: all;
+}
+
+.provinceText {
+  margin-top: 14px;
+  margin-left: 61px;
+  display: inline-block;
+  color: #ffffff;
+}
+
+.deviceMarker {
+  background: url(./mcity/image/city/device.png) no-repeat;
+  width: 220px;
+  height: 80px;
+  cursor: pointer;
+  background-size: 100% 100%;
+}
+.deviceMarker:hover {
+  background: url(./mcity/image/city/deviceSelect.png) no-repeat;
+}
+.deviceMarkerAlert {
+  background: url(./mcity/image/city/deviceAlert.png) no-repeat;
+  width: 220px;
+  height: 80px;
+  cursor: pointer;
+  background-size: 100% 100%;
+}
+.deviceMarkerAlert:hover {
+  background: url(./mcity/image/city/deviceAlertSelect.png) no-repeat;
+}
+.deviceCtn {
+    width: 472px;
+    height: 225px;
+    border-radius: 10px;
+    position: absolute;
+    left: -275px;
+    top: -300px;
+}
+.deviceTitle {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: linear-gradient(to right, #087cb9a6, #265f82e3);
+    color: #ffffff;
+}
+
+.deviceContent {
+    display: flex;
+    background: #0b537de3;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 10px;
+}
+.deviceContent img {
+  width: 129px;
+    margin-right: 20px;
+}
+.deviceCtn .deviceStatus {
+    background: #00d372;
+    padding: 1px 10px;
+    border-radius: 5px;
+}
+.deviceContent span {
+  margin-left: 10px;
+}
+.deviceContent .line {
+  margin-bottom: 10px;
+}
+.blueText {
+  color: rgb(70, 218, 255);
+}

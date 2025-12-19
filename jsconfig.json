@@ -1,0 +1,35 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "target": "ES2022",
+        "jsx": "react-jsx",
+        "allowImportingTsExtensions": true,
+        "strictNullChecks": false,
+        "strictFunctionTypes": true,
+        "typeRoots": [
+            "./node_modules/@types",
+            "./src/types",
+            "vite-plugin-glsl/ext"
+        ],
+        "baseUrl": ".",
+        "paths": {
+            "@src/*": [
+                "./src/*"
+            ]
+        }
+    },
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.js",
+        "dev/**/*.ts",
+        "dev/**/*.js"
+    ],
+    "exclude": [
+        "public",
+        "dist",
+        "node_modules",
+        "maptalks-three-proxy",
+        "**/node_modules/*"
+    ]
+}

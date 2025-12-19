@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+		<link rel="icon" href="./public/favicon.ico" />
+		<meta http-equiv="Pragma" content="no-cache" />
+		<meta http-equiv="Cache-Control" content="no-cache" />
+		<meta http-equiv="Expires" content="0" />
+		<meta name="referrer" content="same-origin" />
+		<link
+			rel="preload"
+			href="/data/glb/河北.glb"
+			as="fetch"
+			type="model/gltf-binary"
+			crossorigin="anonymous"
+		/>
+		<script src="/cdn/map/ftcity.js"></script>
+
+		<!-- <script src="./view.js"></script> -->
+		<link rel="stylesheet" href="/cdn/animate/3.5.1/animate.min.css" />
+		<link rel="stylesheet" href="/cdn/element-ui/2.13.2/theme-chalk/index.css" />
+		<link rel="stylesheet" href="/cdn/avue/index.css" />
+		<link rel="stylesheet" href="/cdn/avue/cover-index.css" />
+		<!-- <link rel="stylesheet" href="/lib/index.css" /> -->
+		<!-- <link rel="stylesheet" href="/components/components.css" /> -->
+		<script>
+			// 全局配置属性
+			window.webconfig = {
+				controlWebsocketUrl: '',
+				projectIframeUrl: '',
+				pixelStreamingUrl: '',
+				tcpNoticeWebsocketUrl: 'ws://10.0.3.216/bi-application/webSocket',
+			};
+			// GLTFCache.js 引用 draco 路径问题-标识
+			window.isProductionForYarnWC = true;
+		</script>
+		<!-- <script src="./public/cdn/echarts/5.3.0/echarts.min.js"></script>
+		<script src="./public/cdn/echarts/echarts-gl.min.js"></script>
+		<script src="./public/cdn/echarts/echarts-wordcloud.min.js"></script>
+		<script src="./public/cdn/echarts/echarts-liquidfill.min.js"></script> -->
+		<script src="/cdn/avue/avue.min.js"></script>
+		<script src="/cdn/vue/2.6.12/vue.min.js" charset="utf-8"></script>
+		<script src="/cdn/vuex/3.1.1/vuex.min.js" charset="utf-8"></script>
+		<script src="/getters/getters.umd.min.js" charset="utf-8"></script>
+		<script src="/cdn/axios/1.0.0/axios.min.js" charset="utf-8"></script>
+		<!-- <script src="/cdn/element-ui/2.13.2/index.js" charset="utf-8"></script> -->
+		<!-- <script src="/components/components.umd.min.js"></script> -->
+		<!-- <script src="/lib/index.umd.min.js"></script> -->
+		<script src="/cdn/mitt/mitt.umd.js"></script>
+
+		<title>河北气象局风场</title>
+		<style>
+			* {
+				padding: 0;
+				margin: 0;
+				text-decoration: unset;
+			}
+			html,
+			body,
+			#frontopApp {
+				height: 100%;
+				font-family:
+					Source Han Sans CN-Regular,
+					Source Han Sans CN;
+			}
+			#frontopApp .views {
+				overflow: hidden;
+			}
+			html,
+			body,
+			#frontopApp,
+			#frontopApp .views,
+			#frontopApp #middle,
+			#frontopApp #wrapper,
+			#frontopApp #content,
+			#frontopApp #wrapper,
+			#frontopApp #container,
+			#container .dragBox {
+				/* pointer-events: none; */
+			}
+			#follow-text {
+				position: absolute;
+				display: none;
+				top: 0;
+				left: 0;
+				z-index: 999;
+				color: white;
+				background: #000;
+				font-size: 14px;
+				padding: 0 2px;
+			}
+			.tp-dfwv {
+				pointer-events: auto;
+			}
+		</style>
+		<script src="/src/loading.js" type="module"></script>
+		<script>
+			window.emitter = window.mitt();
+			window.emitter.on('post-inside-message', (data) => {
+				window.parent.postMessage({ ...data }, '*');
+			});
+			window.addEventListener(
+				'message',
+				(e) => {
+					e.preventDefault();
+					window.emitter.emit('post-outside-message', { ...e.data });
+				},
+				false,
+			);
+
+			function GetQueryString(name) {
+				var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)');
+				var r = window.location.search.substr(1).match(reg);
+				if (r != null) return unescape(r[2]);
+				return null;
+			}
+			// Vue.use(AVUE);
+			// 特殊处理
+			const htmlDom = document.querySelector('html');
+			if (htmlDom)
+				htmlDom.addEventListener('mousedown', (e) => {
+					if (e.target.tagName !== 'HTML') return;
+					window.parent.postMessage({ key: 'down' }, '*');
+				});
+		</script>
+	</head>
+
+	<body>
+		<div id="maptalkContainer"></div>
+		<!-- <div id="funBI-loading-mask"></div> -->
+		<div id="frontopApp">
+			<div id="follow-text"></div>
+		</div>
+		<script>
+			function getInitTimeLine(data) {
+				console.log(data, 'getInitTimeLine');
+				if (data.action === '时间初始化') {
+					window.initTimeLine = data.value;
+					window.emitter.off('timeline-player', getInitTimeLine);
+				}
+			}
+			window.emitter.on('timeline-player', getInitTimeLine);
+		</script>
+		<script type="module" src="./dev/_index.js"></script>
+	</body>
+</html>

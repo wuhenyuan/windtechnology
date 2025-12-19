@@ -1,0 +1,374 @@
+<template id="point">
+	<!-- MARK: Point -->
+	<div class="point">
+		<div class="point-title">
+			<span :style="{'background-color': isFirst?'#00C063':'#00AAFF'}" class="dot"></span>
+			航点 {{indexText}}
+			<button v-if="!isFirst" @click="onDeleteClick" class="text-button point-delete">
+				<!-- prettier-ignore -->
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<path d="M6.66699 6.83203C6.7996 6.83203 6.92678 6.88471 7.02055 6.97848C7.11431 7.07225 7.16699 7.19942 7.16699 7.33203V11.332C7.16699 11.4646 7.11431 11.5918 7.02055 11.6856C6.92678 11.7794 6.7996 11.832 6.66699 11.832C6.53438 11.832 6.40721 11.7794 6.31344 11.6856C6.21967 11.5918 6.16699 11.4646 6.16699 11.332V7.33203C6.16699 7.19942 6.21967 7.07225 6.31344 6.97848C6.40721 6.88471 6.53438 6.83203 6.66699 6.83203ZM9.33299 6.83203C9.4656 6.83203 9.59278 6.88471 9.68655 6.97848C9.78031 7.07225 9.83299 7.19942 9.83299 7.33203V11.332C9.83299 11.4646 9.78031 11.5918 9.68655 11.6856C9.59278 11.7794 9.4656 11.832 9.33299 11.832C9.20038 11.832 9.07321 11.7794 8.97944 11.6856C8.88567 11.5918 8.83299 11.4646 8.83299 11.332V7.33203C8.83299 7.19942 8.88567 7.07225 8.97944 6.97848C9.07321 6.88471 9.20038 6.83203 9.33299 6.83203Z" fill="#F44C3B"/>
+				<path d="M9.333 0.832031C9.81906 0.832296 10.2851 1.0255 10.6288 1.3692C10.9725 1.71289 11.1657 2.17897 11.166 2.66503V3.49903H14C14.1326 3.49903 14.2598 3.55171 14.3536 3.64548C14.4473 3.73925 14.5 3.86642 14.5 3.99903C14.5 4.13164 14.4473 4.25882 14.3536 4.35258C14.2598 4.44635 14.1326 4.49903 14 4.49903H13.166V13.332C13.1661 13.5728 13.1188 13.8112 13.0267 14.0336C12.9347 14.2561 12.7997 14.4582 12.6294 14.6285C12.4592 14.7987 12.2571 14.9337 12.0346 15.0258C11.8122 15.1178 11.5738 15.1652 11.333 15.165H4.666C4.17994 15.1648 3.71386 14.9716 3.37017 14.6279C3.02647 14.2842 2.83326 13.8181 2.833 13.332V4.49903H2C1.86739 4.49903 1.74021 4.44635 1.64645 4.35258C1.55268 4.25882 1.5 4.13164 1.5 3.99903C1.5 3.86642 1.55268 3.73925 1.64645 3.64548C1.74021 3.55171 1.86739 3.49903 2 3.49903H4.833V2.66503C4.83327 2.17897 5.02647 1.71289 5.37017 1.3692C5.71386 1.0255 6.17994 0.832296 6.666 0.832031H9.333ZM3.833 13.332C3.83326 13.5529 3.92111 13.7646 4.07727 13.9208C4.23343 14.0769 4.44516 14.1648 4.666 14.165H11.333C11.5539 14.165 11.7658 14.0773 11.922 13.9211C12.0782 13.7648 12.166 13.553 12.166 13.332V4.49903H3.833V13.332ZM6.666 1.83203C6.44516 1.8323 6.23343 1.92014 6.07727 2.0763C5.92111 2.23246 5.83326 2.44419 5.833 2.66503V3.49903H10.166V2.66503C10.1657 2.44419 10.0779 2.23246 9.92173 2.0763C9.76557 1.92014 9.55384 1.8323 9.333 1.83203H6.666Z" fill="#F44C3B"/>
+				</svg>
+			</button>
+		</div>
+		<div class="point-coord">
+			<div>
+				<span class="point-coord-name">经度: </span>
+				<span>{{ Number(coord.x).toFixed(2) }}°</span>
+			</div>
+			<div>
+				<span class="point-coord-name">纬度: </span>
+				<span>{{ Number(coord.y).toFixed(2) }}°</span>
+			</div>
+			<div>
+				<span class="point-coord-name">海拔高: </span>
+				<!-- 高度编辑 -->
+				<span>
+					<input class="point-coord-z" :value="coord.z" @input="onHeightChange" type="number" />
+				</span>
+				<span>M</span>
+			</div>
+		</div>
+		<div class="dash-divider"></div>
+	</div>
+</template>
+
+<style>
+	.point {
+		display: flex;
+		flex-direction: column;
+		margin-right: 8px;
+		gap: 12px;
+	}
+	.point-title {
+		display: flex;
+
+		align-items: center;
+		height: 22px;
+
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 22px;
+		color: #ffffff;
+	}
+
+	.point-coord {
+		display: flex;
+		margin-left: 12px;
+		justify-content: space-between;
+		font-size: 12px;
+	}
+
+	.point-delete {
+		all: unset;
+		color: #ffffff;
+		margin-left: auto;
+		&:hover {
+			filter: brightness(0.8);
+		}
+	}
+	.point-coord-name {
+		color: #ffffffb2;
+	}
+
+	.point-coord-z {
+		all: unset;
+		width: 42px;
+		height: 20px;
+		padding-left: 8px;
+
+		text-align: left;
+		background: rgba(165, 211, 249, 0.18);
+		border-radius: 2px;
+	}
+
+	.dash-divider {
+		height: 0px;
+		border: 1px dashed rgba(147, 206, 255, 0.2);
+
+		margin-bottom: 8px;
+	}
+	.dot {
+		display: inline-block;
+		margin-right: 5px;
+		width: 6px;
+		height: 6px;
+
+		justify-content: center;
+		text-align: center;
+		background-color: rgb(255, 255, 255); /* 或任意颜色 */
+		border-radius: 50%; /* 使其变成圆形 */
+	}
+
+	input[type='number']::-webkit-inner-spin-button,
+	input[type='number']::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+</style>
+<!-- MARK: APP -->
+<div class="app">
+	<div v-if="visible" class="panel">
+		<div class="name">
+			<div class="input-warp">
+				<input
+					autocomplete="off"
+					v-model="missionName"
+					id="name"
+					placeholder="请输入航线名称"
+					type="text"
+				/>
+			</div>
+		</div>
+		<div class="divider"></div>
+		<div class="center">
+			<span class="title">航点列表</span>
+			<div v-if="this.hasContent" class="content">
+				<ul>
+					<li v-for="(item, index) in this.coords" :key="item">
+						<Point
+							@delete="deletePoint"
+							@height-change="handleChange"
+							:coord="item"
+							:index="index"
+						></Point>
+					</li>
+				</ul>
+			</div>
+			<div v-else class="no-content">
+				<!-- prettier-ignore -->
+				<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 26.7696V32.3076C10 33.843 10.3024 35.3634 10.89 36.7819C11.4776 38.2005 12.3388 39.4894 13.4245 40.5751C14.5102 41.6608 15.7991 42.522 17.2177 43.1096C18.6362 43.6972 20.1566 43.9996 21.692 43.9996H26.616C28.1514 43.9996 29.6718 43.6972 31.0903 43.1096C32.5089 42.522 33.7978 41.6608 34.8835 40.5751C35.9692 39.4894 36.8304 38.2005 37.418 36.7819C38.0056 35.3634 38.308 33.843 38.308 32.3076V26.7676H10V26.7696Z" fill="#66849D"/>
+                    <path d="M21.6919 16.6151V12.3071C21.6919 11.5725 21.9837 10.8679 22.5032 10.3484C23.0227 9.82895 23.7272 9.53711 24.4619 9.53711C25.1965 9.53711 25.9011 9.82895 26.4206 10.3484C26.9401 10.8679 27.2319 11.5725 27.2319 12.3071V16.6151C27.2319 17.3498 26.9401 18.0543 26.4206 18.5738C25.9011 19.0933 25.1965 19.3851 24.4619 19.3851C23.7272 19.3851 23.0227 19.0933 22.5032 18.5738C21.9837 18.0543 21.6919 17.3498 21.6919 16.6151Z" fill="#66849D"/>
+                    <path d="M10 25.54H23.846V20.572C23.0033 20.452 22.266 20.076 21.634 19.444C20.8527 18.6627 20.462 17.72 20.462 16.616V12.308C20.462 11.2027 20.8527 10.26 21.634 9.48C22.266 8.848 23.0033 8.47133 23.846 8.35V4H21.692C20.1566 4 18.6362 4.30242 17.2177 4.89C15.7991 5.47758 14.5102 6.33881 13.4245 7.42451C12.3388 8.51021 11.4776 9.79913 10.89 11.2177C10.3024 12.6362 10 14.1566 10 15.692V25.538V25.54Z" fill="#66849D"/>
+                    <path d="M25.0779 25.54H38.3079V15.69C38.3074 12.5894 37.0753 9.61604 34.8827 7.4238C32.6901 5.23156 29.7165 4 26.6159 4H25.0759V8.35C25.9199 8.47 26.6579 8.84667 27.2899 9.48C28.0713 10.26 28.4619 11.2027 28.4619 12.308V16.616C28.4619 17.72 28.0713 18.6627 27.2899 19.444C26.6579 20.076 25.9206 20.452 25.0779 20.572V25.538V25.54Z" fill="#00AAFF"/>
+                </svg>
+				<div class="tip">地图点击鼠标右键设置航点</div>
+			</div>
+		</div>
+
+		<div class="divider"></div>
+		<div class="footer">
+			<span class="footer-tip">
+				<!-- prettier-ignore -->
+				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_7381_76855)">
+                    <path d="M2.56411 2.14379C2.38204 1.9617 2.08677 1.9617 1.90489 2.14379C1.72275 2.3258 1.72275 2.62098 1.90489 2.80315L2.56411 3.46236C2.7462 3.64445 3.04125 3.64445 3.22339 3.46236C3.40541 3.28034 3.40541 2.98524 3.22339 2.80315L2.56411 2.14379ZM11.4221 2.14379L10.7628 2.80315C10.5808 2.98524 10.5808 3.28034 10.7628 3.46236C10.9447 3.64445 11.2399 3.64445 11.4221 3.46236L12.0812 2.80315C12.2634 2.62098 12.2634 2.32588 12.0812 2.14379C11.8992 1.96177 11.6042 1.96177 11.4221 2.14379ZM1.39863 5.83345H0.466266C0.208789 5.83345 0 6.04218 0 6.29957C0 6.5571 0.208735 6.76583 0.466266 6.76583H1.39863C1.65611 6.76583 1.86483 6.5571 1.86483 6.29957C1.86483 6.04218 1.65611 5.83345 1.39863 5.83345ZM13.5199 5.83345H12.5875C12.3301 5.83345 12.1213 6.04218 12.1213 6.29957C12.1213 6.5571 12.3301 6.76583 12.5875 6.76583H13.5199C13.7774 6.76583 13.9863 6.5571 13.9863 6.29957C13.9863 6.04218 13.7774 5.83345 13.5199 5.83345ZM6.52687 0.472053V1.40444C6.52687 1.66197 6.7356 1.87061 6.99306 1.87061C7.25045 1.87061 7.45933 1.66197 7.45933 1.40444V0.472053C7.45933 0.214594 7.25045 0.00585938 6.99306 0.00585938C6.7356 0.00585938 6.52687 0.214594 6.52687 0.472053ZM3.72965 6.99892C3.72965 5.1966 5.19067 3.73551 6.99306 3.73551C8.79545 3.73551 10.2565 5.1966 10.2565 6.99892C10.2565 8.80131 8.79545 10.2625 6.99306 10.2625C5.19067 10.2625 3.72965 8.80129 3.72965 6.99892ZM2.79729 6.99892C2.79729 9.31645 4.67568 11.195 6.99306 11.195C9.31044 11.195 11.1889 9.31645 11.1889 6.99892C11.1889 4.68154 9.31044 2.80315 6.99306 2.80315C4.67568 2.80315 2.79729 4.68154 2.79729 6.99892ZM6.06068 13.5259C6.06068 13.7832 6.26941 13.9922 6.52687 13.9922H7.45933C7.71679 13.9922 7.92552 13.7833 7.92552 13.5259C7.92552 13.2683 7.71679 13.0597 7.45933 13.0597H6.52687C6.26941 13.0597 6.06068 13.2683 6.06068 13.5259ZM5.12831 12.1274C5.12831 12.3846 5.33702 12.5935 5.59443 12.5935H8.3917C8.64915 12.5935 8.85789 12.3846 8.85789 12.1274C8.85789 11.8697 8.64915 11.661 8.3917 11.661H5.59443C5.33695 11.661 5.12831 11.8697 5.12831 12.1274Z" fill="#A3AFB7"/>
+                    </g>
+                    <defs>
+                    <clipPath id="clip0_7381_76855">
+                    <rect width="14" height="14" fill="white"/>
+                    </clipPath>
+                    </defs>
+                </svg>
+				请最少设置2个航点
+			</span>
+			<button @click="cancel" class="cancel-btn">退出</button>
+			<button @click="save">保存</button>
+		</div>
+	</div>
+</div>
+
+<style>
+	* {
+		margin: 0;
+		padding: 0;
+
+		font-family: 'Alibaba PuHuiTi';
+		font-style: normal;
+		font-weight: 400;
+		color: #ffffff;
+	}
+
+	#app {
+		z-index: 100;
+	}
+
+	.panel {
+		display: flex;
+		flex-direction: column;
+		position: absolute;
+		z-index: 1;
+
+		box-sizing: border-box;
+		width: 350px;
+		min-height: 283px;
+		max-height: 500px;
+
+		left: 16px;
+		top: 100px;
+		background:
+			linear-gradient(68.26deg, rgba(0, 170, 255, 0) 0%, rgba(0, 170, 255, 0.05) 100%),
+			rgba(0, 36, 59, 0.8);
+		border-radius: 6px;
+
+		transition: all 0.5s;
+	}
+
+	.center {
+		margin: 0 16px;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+
+		overflow: auto;
+
+		.title {
+			margin: 16px 0;
+			font-weight: 600;
+			font-size: 16px;
+			text-align: justify;
+			color: #ffffff;
+		}
+	}
+
+	.footer {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 8px;
+
+		margin: 16px;
+	}
+	.footer-tip {
+		flex: 1;
+
+		font-size: 12px;
+		line-height: 20px;
+		text-align: justify;
+		color: rgba(255, 255, 255, 0.6);
+	}
+
+	.content {
+		overflow: auto;
+
+		ul {
+			all: unset;
+
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			gap: 8px;
+		}
+
+		li {
+			all: unset;
+			width: 100%;
+			color: #ffffff;
+		}
+
+		scrollbar-width: thin;
+		scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+	}
+
+	.input-warp {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.input-warp input {
+		all: unset;
+		margin: 16px;
+		width: 318px;
+		height: 32px;
+		padding-left: 10px;
+
+		background: rgba(165, 211, 249, 0.18);
+		border-radius: 4px;
+
+		font-family: 'Alibaba PuHuiTi';
+		font-style: normal;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 19px;
+		color: #ffffff;
+	}
+
+	.no-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+
+		height: 150px;
+
+		.tip {
+			/* 地图点击鼠标右键设置航点 */
+			font-family: 'Alibaba PuHuiTi 2.0';
+			font-style: normal;
+			font-weight: 400;
+			font-size: 14px;
+			line-height: 20px;
+			text-align: justify;
+			color: rgba(255, 255, 255, 0.8);
+		}
+	}
+
+	button {
+		all: unset;
+		display: inline-flex;
+		justify-content: center;
+		align-items: center;
+
+		width: 64px;
+		height: 32px;
+
+		font-size: 14px;
+		line-height: 20px;
+
+		background:
+			linear-gradient(68.26deg, rgba(0, 170, 255, 0.7) 0%, rgba(0, 208, 255, 0.9) 100%),
+			rgba(0, 58, 94, 0.5);
+		border-radius: 4px;
+		cursor: pointer;
+
+		font-family: 'Alibaba PuHuiTi 2.0';
+		font-style: normal;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 20px;
+		color: #ffffff;
+	}
+
+	button:hover {
+		filter: brightness(1.1); /* 变亮 */
+		transform: scale(1.02); /* 稍微放大 */
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* 添加阴影 */
+	}
+
+	.cancel-btn {
+		box-sizing: border-box;
+		width: 62px;
+		height: 32px;
+
+		background:
+			linear-gradient(68.26deg, rgba(0, 170, 255, 0) 0%, rgba(0, 170, 255, 0.05) 100%),
+			rgba(0, 36, 59, 0.8);
+		border: 1px solid rgba(76, 154, 194, 0.8);
+		border-radius: 4px;
+		border-radius: 4px;
+
+		font-family: 'Alibaba PuHuiTi 2.0';
+		font-style: normal;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 20px;
+
+		color: #ffffff;
+	}
+
+	.divider {
+		/* Rectangle 34625404 */
+
+		box-sizing: border-box;
+		/* position: absolute; */
+		width: 349px;
+		height: 1px;
+		top: 83px;
+		background: rgba(147, 206, 255, 0.17);
+	}
+</style>

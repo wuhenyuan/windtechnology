@@ -1,0 +1,25 @@
+# .gitlab-ci.yml
+
+stages:
+  - build
+
+cache: # 可选缓存配置，加速后续构建
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+build-production:
+  stage: build
+  before_script:
+    - npm install --frozen-lockfile # 或使用 yarn install --frozen-lockfile
+  
+  script:
+    - npm run build # 构建命令（根据项目实际情况可能需要调整）
+  artifacts:
+    paths:
+      - dist
+    expire_in: 1 week # 产物保留时间
+
+  rules: # 触发规则
+    - if: $CI_COMMIT_BRANCH == "main" # 仅 main 分支触发
+    - if: $CI_COMMIT_BRANCH == "master" # 或 master 分支

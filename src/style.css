@@ -1,0 +1,369 @@
+* {
+  margin: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: all;
+}
+
+.maptalks-compass {
+  width: 30px;
+  height: 69px;
+  background: url(/mcity/image/city/compass.png) no-repeat;
+  background-size: 100% 100%;
+}
+
+.provinceText {
+  margin-top: 14px;
+  margin-left: 61px;
+  display: inline-block;
+  color: #ffffff;
+}
+
+.deviceMarker {
+  background: url(/mcity/image/city/device.png) no-repeat;
+  /* width: 104px;
+  height: 108px; */
+  width: 62.4px;
+    height: 64.8px;
+  cursor: pointer;
+  background-size: 100% 100%;
+}
+/* .deviceMarker:hover {
+  background: url(./mcity/image/city/deviceSelect.png) no-repeat;
+} */
+.deviceMarkerAlert {
+  background: url(/mcity/image/city/deviceAlert.png) no-repeat;
+  /* width: 104px;
+  height: 108px; */
+  width: 62.4px;
+    height: 64.8px;
+  cursor: pointer;
+  background-size: 100% 100%;
+}
+/* .deviceMarkerAlert:hover {
+  background: url(/mcity/image/city/deviceAlertSelect.png) no-repeat;
+} */
+/* 设备信息框 */
+.deviceInfoCtn {
+    width: 512.4px;
+    height: 247.2px;
+    border-radius: 10px;
+    position: absolute;
+    left: -253px;
+    top: -360px;
+}
+.deviceInfoAlert {
+  background: url(/mcity/image/city/markerInfo.png) no-repeat;
+  background-size: 100% 100%;
+}
+.deviceInfoNoAlert {
+  background: url(/mcity/image/city/markerInfoAlert.png) no-repeat;
+  background-size: 100% 100%;
+}
+.deviceTitle {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    /* background: linear-gradient(to right, #087cb9a6, #265f82e3); */
+    color: #ffffff;
+    align-items: center;
+}
+.cityText {
+    width: 100%;
+    /* padding-top: 5px; */
+    font-size: 12px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.deviceContent {
+    color: white;
+    font-size: 14px;
+    letter-spacing: 2px;
+    /* margin-left: 35%; */
+    margin-top: 5%;
+    display: flex;
+}
+.deviceContent img {
+  width: 129px;
+    margin-right: 20px;
+}
+.deviceInfoCtn .deviceStatus {
+    background: #00d372;
+    padding: 1px 10px;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+.deviceContent span {
+  margin-left: 10px;
+}
+.deviceContent .line {
+  margin-bottom: 10px;
+}
+.blueText {
+  color: rgb(70, 218, 255);
+}
+.redText {
+  color: #ff0000;
+}
+
+.windInfoMarker {
+  width: 80px;
+  height: 80px;
+  background-size: 100% 100%;
+  cursor: pointer;
+}
+.windInfoMarker1 {
+  width: 42px;
+  height: 65.8px;
+  background-size: 100% 100%;
+  cursor: pointer;
+}
+.windG4 {
+  background: url(/mcity/image/windInfo/紧急/大风-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windG4:hover {
+  background: url(/mcity/image/windInfo/紧急/大风-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ4 {
+  background: url(/mcity/image/windInfo/紧急/风切变-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ4:hover {
+  background: url(/mcity/image/windInfo/紧急/风切变-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT4 {
+  background: url(/mcity/image/windInfo/紧急/湍流-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT4:hover {
+  background: url(/mcity/image/windInfo/紧急/湍流-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+
+.windG3 {
+  background: url(/mcity/image/windInfo/严重/大风-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windG3:hover {
+  background: url(/mcity/image/windInfo/严重/大风-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ3 {
+  background: url(/mcity/image/windInfo/严重/风切变-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ3:hover {
+  background: url(/mcity/image/windInfo/严重/风切变-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT3 {
+  background: url(/mcity/image/windInfo/严重/湍流-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT3:hover {
+  background: url(/mcity/image/windInfo/严重/湍流-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+
+.windG2 {
+  background: url(/mcity/image/windInfo/警告/大风-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windG2:hover {
+  background: url(/mcity/image/windInfo/警告/大风-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ2 {
+  background: url(/mcity/image/windInfo/警告/风切变-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ2:hover {
+  background: url(/mcity/image/windInfo/警告/风切变-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT2 {
+  background: url(/mcity/image/windInfo/警告/湍流-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT2:hover {
+  background: url(/mcity/image/windInfo/警告/湍流-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+
+.windG1 {
+  background: url(/mcity/image/windInfo/轻度/大风-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windG1:hover {
+  background: url(/mcity/image/windInfo/轻度/大风-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ1 {
+  background: url(/mcity/image/windInfo/轻度/风切变-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windQ1:hover {
+  background: url(/mcity/image/windInfo/轻度/风切变-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT1 {
+  background: url(/mcity/image/windInfo/轻度/湍流-默认.png) no-repeat;
+  background-size: 100% 100%;
+}
+.windT1:hover {
+  background: url(/mcity/image/windInfo/轻度/湍流-选中.png) no-repeat;
+  background-size: 100% 100%;
+}
+
+
+.windRegimeInfo {
+    width: 400px;
+    height: 229px;
+    border-radius: 10px;
+    position: absolute;
+    left: -200px;
+    top: -297px;
+    background: url(/mcity/image/windInfo/弹框背景.png) no-repeat;
+    background-size: 100% 100%;
+    color: #fff;
+}
+.windRegimeInfo .windRegimeInfoTitle {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+.windRegimeInfoTitle .deviceStatus {
+    padding: 1px 5px;
+    border-radius: 5px;
+}
+.windRegimeInfo .windRegimeInfoContent {
+  width: 100%;
+  height: calc(100% - 40px);
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+.weatherInfo {
+width: 500px;
+    height: 300px;
+  border-radius: 10px;
+  position: absolute;
+  left: -200px;
+  top: -297px;
+  background: url(/mcity/image/windInfo/弹框背景.png) no-repeat;
+  background-size: 100% 100%;
+  color: #fff;
+}
+.weatherInfo .title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  height: 45px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.weatherInfo .content {
+    padding: 16px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+.weatherInfo .line {
+  margin-bottom: 10px;;
+}
+
+.ft-panel .panel-view[data-v-d84482b4] {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none !important;
+}
+.el-picker-panel {
+  pointer-events: all !important;
+}
+
+.el-color-dropdown.el-color-picker__panel {
+  pointer-events: all !important;
+}
+
+.weatherPoint {
+  background: url(/mcity/image/city/气象站.png) no-repeat;
+  background-size: 100% 100%;
+  width: 69px;
+  height: 69px;
+}
+.windProfile {
+  background: url(/mcity/image/city/风廓线.png) no-repeat;
+  background-size: 100% 100%;
+  width: 81px;
+  height: 75px;
+}
+
+.deviceAlertContent .grid-table {
+  width: 100%;
+  color: #fff;
+}
+
+.deviceAlertContent .grid-table .row {
+  display: flex;
+  justify-content: space-between;
+}
+.deviceAlertContent .grid-table .row .cell {
+  width: 50%;
+  text-align: center;
+  border: 1px solid #fff;
+  padding: 3px 2px;
+  box-sizing: border-box;
+}
+.closeIconCtn {
+  display: flex; align-items: center;
+}
+.deviceInfoNoAlert .deviceImg {
+  margin-right: 43px;
+  margin-left: 10px;
+  width: 110px;
+  height: 139px;
+  background: url(/mcity/image/city/告警设备.png) no-repeat;
+  background-size: 100% 100%;
+}
+.deviceInfoAlert .deviceImg {
+  width: 25%;
+  height: auto;
+  background: url(/mcity/image/city/正常设备.png) no-repeat;
+  background-size: 100% 100%;
+}
+
+#1496852 {
+  pointer-events: all !important;
+}
+
+.el-popper.el-cascader__dropdown {
+  pointer-events: all !important;
+}
+/*  MARK: 气象台版本修改 */
+/* [data-id="$component(1423874)"] .grid-ul .flex-li:nth-child(2)  {
+  display: none !important; 
+} */

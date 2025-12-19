@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>河北风场</title>
+  <script src="/cdn/vue/2.6.12/vue.min.js" charset="utf-8"></script>
+  <script src="/cdn/map/ftcity.js"></script>
+  <script src="/cdn/mitt/mitt.umd.js"></script>
+</head>
+<style>
+  #follow-text {
+    position: absolute;
+    display: none;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    color: white;
+    background: #000;
+    font-size: 14px;
+    padding: 0 2px;
+  }
+</style>
+
+<script>
+  window.emitter = window.mitt(); 
+</script>
+
+<body>
+  <div id="follow-text"></div>
+  <div id="maptalkContainer"></div>
+  <script type="module" src="./_uav.js"></script>
+</body>
+
+</html>

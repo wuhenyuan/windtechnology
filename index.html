@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+		<link rel="icon" href="./public/favicon.ico" />
+		<meta http-equiv="Pragma" content="no-cache" />
+		<meta http-equiv="Cache-Control" content="no-cache" />
+		<meta http-equiv="Expires" content="0" />
+		<meta name="referrer" content="same-origin" />
+		<script src="/cdn/map/ftcity.js"></script>
+		<script src="/view.js"></script>
+		<link rel="stylesheet" href="/cdn/animate/3.5.1/animate.min.css" />
+		<link rel="stylesheet" href="/cdn/element-ui/2.13.2/theme-chalk/index.css" />
+		<link rel="stylesheet" href="/cdn/avue/index.css" />
+		<link rel="stylesheet" href="/cdn/avue/cover-index.css" />
+		<link rel="stylesheet" href="/lib/index.css" />
+		<link rel="stylesheet" href="/components/components.css" />
+		<script>
+			// 全局配置属性
+			window.webconfig = {
+				controlWebsocketUrl: '',
+				projectIframeUrl: '',
+				pixelStreamingUrl: '',
+				tcpNoticeWebsocketUrl: 'ws://10.0.3.216/bi-application/webSocket',
+			};
+			// GLTFCache.js 引用 draco 路径问题-标识
+			window.isProductionForYarnWC = true;
+		</script>
+		<script src="/cdn/echarts/5.3.0/echarts.min.js"></script>
+		<script src="/cdn/echarts/echarts-gl.min.js"></script>
+		<script src="/cdn/echarts/echarts-wordcloud.min.js"></script>
+		<script src="/cdn/echarts/echarts-liquidfill.min.js"></script>
+		<script src="/cdn/avue/avue.min.js"></script>
+		<script src="/cdn/vue/2.6.12/vue.min.js" charset="utf-8"></script>
+		<script src="/cdn/vuex/3.1.1/vuex.min.js" charset="utf-8"></script>
+		<script src="/getters/getters.umd.min.js" charset="utf-8"></script>
+		<script src="/cdn/axios/1.0.0/axios.min.js" charset="utf-8"></script>
+		<script src="/cdn/element-ui/2.13.2/index.js" charset="utf-8"></script>
+		<script src="/components/components.umd.min.js"></script>
+		<script src="/lib/index.umd.min.js"></script>
+		<script src="/cdn/mitt/mitt.umd.js"></script>
+		<title>多普勒激光雷达组网应用系统</title>
+		<style>
+			* {
+				padding: 0;
+				margin: 0;
+				text-decoration: unset;
+			}
+			html,
+			body,
+			#frontopApp {
+				height: 100%;
+				font-family:
+					Source Han Sans CN-Regular,
+					Source Han Sans CN;
+			}
+			#frontopApp .views {
+				overflow: hidden;
+			}
+			html,
+			body,
+			#frontopApp,
+			#frontopApp .views,
+			#frontopApp #middle,
+			#frontopApp #wrapper,
+			#frontopApp #content,
+			#frontopApp #wrapper,
+			#frontopApp #container,
+			#container .dragBox {
+				pointer-events: none;
+			}
+			#follow-text {
+				position: absolute;
+				display: none;
+				top: 0;
+				left: 0;
+				z-index: 999;
+				color: white;
+				background: #000;
+				font-size: 14px;
+				padding: 0 2px;
+			}
+		</style>
+		<script src="/src/loading.js" type="module"></script>
+		<script>
+			window.emitter = window.mitt();
+			window.emitter.on('post-inside-message', (data) => {
+				window.parent.postMessage({ ...data }, '*');
+			});
+			window.addEventListener(
+				'message',
+				(e) => {
+					e.preventDefault();
+					window.emitter.emit('post-outside-message', { ...e.data });
+				},
+				false,
+			);
+
+			function GetQueryString(name) {
+				var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)');
+				var r = window.location.search.substr(1).match(reg);
+				if (r != null) return unescape(r[2]);
+				return null;
+			}
+			Vue.use(AVUE);
+			// 特殊处理
+			const htmlDom = document.querySelector('html');
+			if (htmlDom)
+				htmlDom.addEventListener('mousedown', (e) => {
+					if (e.target.tagName !== 'HTML') return;
+					window.parent.postMessage({ key: 'down' }, '*');
+				});
+		</script>
+	</head>
+
+	<body>
+		<div id="frontopApp">
+			<div id="follow-text"></div>
+			<frontop-cloud :props="props" :option="option"></frontop-cloud>
+		</div>
+		<script>
+			function getInitTimeLine(data) {
+				console.log(data, 'getInitTimeLine');
+				if (data.action === '时间初始化') {
+					window.initTimeLine = data.value;
+					window.emitter.off('timeline-player', getInitTimeLine);
+				}
+			}
+			window.emitter.on('timeline-player', getInitTimeLine);
+			function getAllowedStationCodes() {
+				window.emitter.on('staion-list', (data) => {
+					console.log('station-list-------------', data);
+					if (data && data.value) {
+						window.allowedStationCodes = data.value;
+						window.selectedStationCode = data.selected;
+					}
+				});
+				return [];
+			}
+			getAllowedStationCodes();
+			function getInitDistrictList(data) {
+				if (data.action === '已选行政区') {
+					window._districtList = data.value;
+					if (window._districtList && window._districtList.length > 0) {
+						window.emitter.off('area-option', getInitDistrictList);
+					}
+				}
+			}
+			window.emitter.on('area-option', getInitDistrictList);
+			function getInitAllowCity(data) {
+				var ss = new Set();
+				var obj = [];
+				var qu = [];
+				function getCode(a, set, res, qu) {
+					if (Array.isArray(a)) {
+						a.forEach((b) => {
+							getCode(b, set, res, qu);
+						});
+					} else if (!a.municipalCode) {
+						Object.keys(a).forEach((v) => {
+							getCode(a[v], set, res, qu);
+						});
+					}
+					if (a.municipalCode) {
+						qu.push({ id: a.districtCode, name: a.districtName });
+						if (!set.has(a.municipalCode)) {
+							set.add(a.municipalCode);
+							if (a.municipalCode === undefined) {
+								console.log(a);
+							}
+							let dd = {
+								code: a.municipalCode,
+								name: a.municipalName,
+							};
+							if (a.municipalName === '北京市') {
+								dd.code = '110100';
+							}
+							if (a.municipalName === '天津市') {
+								dd.code = '120100';
+							}
+							res.push(dd);
+						}
+					}
+				}
+
+				getCode(data.value, ss, obj, qu);
+				console.log('getInitAllowCity', qu);
+
+				window._allowCityList = obj;
+				window._allowQuList = qu;
+				if (window._allowCityList && window._allowCityList.length > 0) {
+					window.emitter.off('city-list', getInitAllowCity);
+				}
+			}
+			window.emitter.on('city-list', getInitAllowCity);
+			new Vue({
+				el: '#frontopApp',
+				data() {
+					return {
+						props: {
+							id: GetQueryString('id'),
+							name: 'view',
+							userInfo:
+								'2hFhPW459jzP/+5xiC0llI+mTLqT76c7p4OgBLmDNNriQGroV4ucEzTjZVjeEg4JrLnxr0d3g7ezLURE+C/e+jEp/6R7kwpHXgqnT6eHy6JDPwpaeoE++t9/H+Mg7X3zQUYVaidBS+LlarDH+4hsvQ==',
+						},
+						option: option,
+					};
+				},
+				components: {
+					frontopCloud,
+				},
+				store: store.default || store,
+			});
+		</script>
+		<script type="module" src="/src/main.js"></script>
+	</body>
+</html>

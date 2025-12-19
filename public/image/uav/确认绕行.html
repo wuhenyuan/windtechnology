@@ -1,0 +1,47 @@
+<div class="container">
+    <div  class="dialog" style="transform: translate(0%); user-select: none;">
+        <img draggable="false" src="/image/uav/确认绕行.png">
+        <div style="position: relative;">
+            <button class="btn">确定绕行 (5s)</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container {
+        position: fixed;
+        display: flex;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        justify-content: center;
+        visibility: hidden;
+        align-items: center;
+        z-index: 99999999;
+    }
+
+    .dialog {
+        pointer-events:auto;
+        position: absolute;
+    }
+
+    .btn {
+        font-size: 0.2rem;
+        width: 112px;
+        height: 32px;
+        background-image: url('/image/uav/button.png');
+        background-size: 100% 100%;
+        border-radius: 5px;
+        overflow: hidden;
+        background-repeat: no-repeat;
+        background-position: center;
+        border: none;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        position: absolute;
+        bottom: 22px;
+        right: 16px;
+    }
+</style>
